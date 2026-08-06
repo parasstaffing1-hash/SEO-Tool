@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: seo_intelligence
+      POSTGRES_USER: seo
+      POSTGRES_PASSWORD: seo_local_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://seo:seo_local_only@postgres:5432/seo_intelligence
+      APP_ENV: development
+      AUTO_CREATE_DB: "true"
+      KEYWORD_PROVIDER: demo
+      SERP_PROVIDER: demo
+      DEMO_MODE: "true"
+      ALLOW_DEMO_DATA: "true"
+      TRUSTED_HOSTS: localhost,127.0.0.1,api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_started
+
+volumes:
+  postgres_data:

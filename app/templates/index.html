@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09111f">
+    <title>Atlas — SEO Intelligence</title>
+    <link rel="stylesheet" href="/static/app.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand-lockup">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <div>
+            <strong>atlas</strong>
+            <small>SEO intelligence</small>
+          </div>
+        </div>
+
+        <div class="workspace-switcher">
+          <span class="nav-caption">WORKSPACE</span>
+          <button class="workspace-button" id="sidebar-project" type="button">
+            <span class="workspace-avatar">A</span>
+            <span class="workspace-name">Select a project</span>
+            <span class="chevron">⌄</span>
+          </button>
+        </div>
+
+        <nav class="main-nav">
+          <span class="nav-caption">COMMAND CENTER</span>
+          <button class="nav-item active" data-scroll="overview" type="button"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" data-scroll="keyword-workspace" type="button"><span class="nav-icon">⌕</span>Keyword research</button>
+          <button class="nav-item" data-scroll="serp-workspace" type="button"><span class="nav-icon">◌</span>SERP intelligence</button>
+          <button class="nav-item" data-scroll="keyword-results-section" type="button"><span class="nav-icon">◫</span>Reports</button>
+        </nav>
+
+        <nav class="main-nav secondary-nav">
+          <span class="nav-caption">EXPANSION SUITE</span>
+          <button class="nav-item muted-nav" type="button"><span class="nav-icon">◈</span>Competitors <em>soon</em></button>
+          <button class="nav-item muted-nav" type="button"><span class="nav-icon">⌁</span>Site audit <em>soon</em></button>
+          <button class="nav-item muted-nav" type="button"><span class="nav-icon">◒</span>Rank tracking <em>soon</em></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="system-status"><span class="status-dot"></span><span id="system-status-text">Systems operational</span></div>
+          <a href="/docs" target="_blank" rel="noreferrer">API documentation <span>↗</span></a>
+          <span class="version-label" id="runtime-label">ATLAS 0.3.0 · CHECKING PROVIDER</span>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>ATLAS</span><b>/</b><strong>Overview</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="refresh-button" type="button" title="Refresh workspace">↻</button>
+            <a class="topbar-link" href="/docs" target="_blank" rel="noreferrer">Developers <span>↗</span></a>
+            <span class="topbar-divider"></span>
+            <div class="user-chip"><span class="user-avatar">AM</span><span>Analyst</span><span class="chevron">⌄</span></div>
+          </div>
+        </header>
+
+        <main class="content" id="overview">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>SEARCH INTELLIGENCE / OVERVIEW</div>
+              <h1>See the demand<br><span>behind the query.</span></h1>
+              <p class="page-subtitle">Turn search signals into decisions with a clear view of opportunity, intent, and the SERP landscape.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button secondary" id="docs-button" type="button">Open API <span>↗</span></button>
+              <button class="button primary" id="start-analysis" type="button">Run an analysis <span>→</span></button>
+            </div>
+          </section>
+
+          <div id="notice" class="notice hidden" role="status"></div>
+
+          <section class="kpi-grid" aria-label="Workspace metrics">
+            <article class="metric-card accent-blue">
+              <div class="metric-top"><span class="metric-label">ACTIVE PROJECT</span><span class="metric-glyph">⌂</span></div>
+              <strong id="kpi-project">—</strong>
+              <small id="kpi-domain">Create your first workspace</small>
+            </article>
+            <article class="metric-card accent-violet">
+              <div class="metric-top"><span class="metric-label">KEYWORDS ANALYZED</span><span class="metric-glyph">⌕</span></div>
+              <strong id="kpi-keywords">0</strong>
+              <small id="kpi-keywords-detail">Awaiting a research run</small>
+            </article>
+            <article class="metric-card accent-mint">
+              <div class="metric-top"><span class="metric-label">OPPORTUNITY SCORE</span><span class="metric-glyph">↗</span></div>
+              <strong id="kpi-opportunity">—</strong>
+              <small id="kpi-opportunity-detail">No scored keywords yet</small>
+            </article>
+            <article class="metric-card accent-amber">
+              <div class="metric-top"><span class="metric-label">SERP COVERAGE</span><span class="metric-glyph">◌</span></div>
+              <strong id="kpi-serp">0%</strong>
+              <small id="kpi-serp-detail">Collect a snapshot to begin</small>
+            </article>
+          </section>
+
+          <section class="workspace-grid" id="keyword-workspace">
+            <article class="panel query-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="section-kicker">ANALYSIS WORKSPACE</div>
+                  <h2>Build a search brief</h2>
+                </div>
+                <span class="live-badge" id="runtime-badge"><span></span>CHECKING</span>
+              </div>
+              <div class="mode-switcher" role="tablist" aria-label="Analysis mode">
+                <button class="mode-tab active" id="mode-keyword" data-mode="keyword" type="button">Keyword research</button>
+                <button class="mode-tab" id="mode-serp" data-mode="serp" type="button">SERP intelligence</button>
+              </div>
+
+              <div id="keyword-mode" class="mode-content">
+                <form id="keyword-form">
+                  <div class="field">
+                    <label for="project-select">Project</label>
+                    <select id="project-select" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="seeds">Seed keywords <span>one per line or comma-separated</span></label>
+                    <textarea id="seeds" rows="4" required placeholder="digital marketing&#10;best running shoes for flat feet&#10;seo tools"></textarea>
+                  </div>
+                  <div class="field-row">
+                    <div class="field"><label for="keyword-limit">Result depth</label><select id="keyword-limit"><option value="40">40 keywords</option><option value="100">100 keywords</option><option value="200">200 keywords</option></select></div>
+                    <div class="field"><label for="keyword-device">Device</label><select id="keyword-device"><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></div>
+                  </div>
+                  <button class="button primary full-button" id="keyword-submit" type="submit"><span>Run keyword research</span><b>→</b></button>
+                </form>
+              </div>
+
+              <div id="serp-mode" class="mode-content hidden">
+                <form id="serp-form">
+                  <div class="field"><label for="serp-keyword">Search query</label><input id="serp-keyword" required placeholder="what is seo"></div>
+                  <div class="field-row triple"><div class="field"><label for="serp-country">Country</label><select id="serp-country"><option value="US">United States</option><option value="GB">United Kingdom</option><option value="IN">India</option><option value="FR">France</option><option value="DE">Germany</option><option value="ES">Spain</option></select></div><div class="field"><label for="serp-language">Language</label><select id="serp-language"><option value="en">English</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option></select></div><div class="field"><label for="serp-device">Device</label><select id="serp-device"><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></div></div>
+                  <div class="field-row"><div class="field"><label for="serp-depth">Result depth</label><select id="serp-depth"><option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option></select></div><div class="field"><label for="serp-project-select">Project</label><select id="serp-project-select" required></select></div></div>
+                  <button class="button primary full-button" id="serp-submit" type="submit"><span>Collect SERP snapshot</span><b>→</b></button>
+                </form>
+                <div class="batch-divider"><span>or run a batch</span></div>
+                <form id="batch-form" class="batch-form"><textarea id="batch-keywords" rows="2" placeholder="seo&#10;python&#10;chatgpt"></textarea><button class="button secondary full-button" type="submit"><span>Run batch lookup</span><b>↗</b></button></form>
+              </div>
+            </article>
+
+            <article class="panel new-project-panel">
+              <div class="panel-heading"><div><div class="section-kicker">WORKSPACE SETUP</div><h2>New project</h2></div><span class="panel-number">01</span></div>
+              <p class="panel-copy">Create a focused workspace for a domain, market, and language. Your analyses stay organized here.</p>
+              <form id="project-form">
+                <div class="field"><label for="project-name">Project name</label><input id="project-name" required placeholder="Acme SEO"></div>
+                <div class="field"><label for="project-domain">Target domain</label><input id="project-domain" required placeholder="example.com"></div>
+                <div class="field-row"><div class="field"><label for="project-country">Market</label><select id="project-country"><option value="US">United States</option><option value="GB">United Kingdom</option><option value="IN">India</option><option value="FR">France</option><option value="DE">Germany</option></select></div><div class="field"><label for="project-language">Language</label><select id="project-language"><option value="en">English</option><option value="fr">French</option><option value="de">German</option></select></div></div>
+                <button class="button secondary full-button" type="submit"><span>Create workspace</span><b>+</b></button>
+              </form>
+              <div class="privacy-note"><span>▣</span> Demo data is clearly marked and never presented as live traffic.</div>
+            </article>
+          </section>
+
+          <section class="panel results-panel" id="keyword-results-section">
+            <div class="panel-heading results-heading"><div><div class="section-kicker">KEYWORD INTELLIGENCE</div><h2>Opportunity map</h2><p class="section-subtitle">Prioritize the queries with the clearest path to growth.</p></div><div class="result-actions"><button class="button small secondary" id="keyword-export" type="button" disabled>Export CSV <span>↓</span></button></div></div>
+            <div class="results-toolbar"><div class="toolbar-search"><span>⌕</span><input id="keyword-filter" placeholder="Filter keywords..." type="search"></div><select id="intent-filter"><option value="">All intents</option><option value="informational">Informational</option><option value="commercial">Commercial</option><option value="transactional">Transactional</option><option value="navigational">Navigational</option></select><select id="keyword-sort"><option value="-opportunity">Opportunity</option><option value="-volume">Volume</option><option value="difficulty">Difficulty</option><option value="-cpc">CPC</option></select><span id="keyword-count" class="toolbar-count">0 results</span></div>
+            <div class="table-scroll"><table class="data-table"><thead><tr><th>Keyword</th><th>Intent</th><th>Volume</th><th>Difficulty</th><th>Opportunity</th><th>Trend</th><th>Topic cluster</th></tr></thead><tbody id="keyword-results"><tr><td colspan="7" class="empty-state"><span class="empty-icon">⌕</span><strong>Your opportunity map is empty</strong><small>Run a keyword analysis above to turn search demand into a ranked brief.</small></td></tr></tbody></table></div>
+          </section>
+
+          <section class="serp-layout" id="serp-workspace">
+            <article class="panel serp-report-panel">
+              <div class="panel-heading results-heading"><div><div class="section-kicker">SERP INTELLIGENCE</div><h2 id="serp-title">No snapshot selected</h2><p class="section-subtitle" id="serp-subtitle">Collect a query to see the landscape behind the rankings.</p></div><div class="result-actions"><button class="button small secondary" id="serp-export" type="button" disabled>Export SERP <span>↓</span></button></div></div>
+              <div class="serp-summary" id="serp-summary"><div class="empty-state compact"><span class="empty-icon">◌</span><strong>Awaiting a SERP snapshot</strong><small>Choose SERP intelligence in the analysis workspace.</small></div></div>
+              <div class="feature-strip" id="serp-features"></div>
+              <div class="results-toolbar serp-toolbar"><div class="toolbar-search"><span>⌕</span><input id="serp-filter" placeholder="Filter result domains..." type="search"></div><select id="serp-result-type"><option value="">All result types</option><option value="organic">Organic only</option><option value="featured_snippet">Featured snippet</option><option value="people_also_ask">People Also Ask</option><option value="shopping">Shopping</option><option value="local_pack">Local Pack</option><option value="news">News</option><option value="videos">Videos</option></select><span id="serp-count" class="toolbar-count">0 results</span></div>
+              <div class="table-scroll"><table class="data-table serp-table"><thead><tr><th>Position</th><th>Type</th><th>Result</th><th>Domain</th><th>Authority</th><th>Signals</th></tr></thead><tbody id="serp-results"><tr><td colspan="6" class="empty-state compact"><span class="empty-icon">◌</span><strong>No SERP data yet</strong></td></tr></tbody></table></div>
+            </article>
+            <aside class="panel signal-panel"><div class="panel-heading"><div><div class="section-kicker">SIGNALS</div><h2>Read the page</h2></div><span class="signal-orb"></span></div><div id="signal-content" class="signal-content"><div class="empty-state compact"><strong>Signal summary</strong><small>Feature mix, top domains, and competitive context will appear here.</small></div></div><div class="coverage-list"><div class="coverage-item"><span class="status-dot"></span><span>Data provenance</span><strong id="signal-provenance">—</strong></div><div class="coverage-item"><span class="status-dot"></span><span>Market / device</span><strong id="signal-market">—</strong></div><div class="coverage-item"><span class="status-dot"></span><span>Captured</span><strong id="signal-time">—</strong></div></div></aside>
+          </section>
+
+          <footer class="app-footer"><span>ATLAS SEO INTELLIGENCE</span><span>Built for decisions, not dashboards.</span><span>Phase 01–02</span></footer>
+        </main>
+      </div>
+    </div>
+    <div id="toast" class="toast hidden" role="alert"><span class="toast-mark">✓</span><span id="toast-message"></span></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
